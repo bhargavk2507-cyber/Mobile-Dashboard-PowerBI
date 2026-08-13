@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Tidal",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        },
+        {
+          "name": "Tidal",
+          "path": "BuiltInThemes/Tidal.json",
+          "type": "CustomTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Average_207930855820167693.png",
+          "path": "Average_207930855820167693.png",
+          "type": "Image"
+        },
+        {
+          "name": "Average12027786439170707.png",
+          "path": "Average12027786439170707.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter012613935822601285.png",
+          "path": "Filter012613935822601285.png",
+          "type": "Image"
+        },
+        {
+          "name": "pngtree-mobile-phone-symbol-pn7622331260359098.png",
+          "path": "pngtree-mobile-phone-symbol-pn7622331260359098.png",
+          "type": "Image"
+        },
+        {
+          "name": "Quanity04563985836736595.png",
+          "path": "Quanity04563985836736595.png",
+          "type": "Image"
+        },
+        {
+          "name": "Quanity5209681876200943.png",
+          "path": "Quanity5209681876200943.png",
+          "type": "Image"
+        },
+        {
+          "name": "sales-icon-1012451856469088007.png",
+          "path": "sales-icon-1012451856469088007.png",
+          "type": "Image"
+        },
+        {
+          "name": "sales-icon-106118043377600997.png",
+          "path": "sales-icon-106118043377600997.png",
+          "type": "Image"
+        },
+        {
+          "name": "Transactions6207792053044946.png",
+          "path": "Transactions6207792053044946.png",
+          "type": "Image"
+        },
+        {
+          "name": "Transactions899330770254237.png",
+          "path": "Transactions899330770254237.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  }
+}

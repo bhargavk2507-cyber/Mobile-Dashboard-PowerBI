@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Mobile_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "00f46017-f352-4bf9-83d5-3228938ece19"
+  }
+}

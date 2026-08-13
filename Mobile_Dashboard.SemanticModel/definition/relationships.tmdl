@@ -1,0 +1,9 @@
+relationship d5aebe70-6d9b-45fa-9c0f-7b6eee5c85ea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Custom_Calendar.Date
+	toColumn: LocalDateTable_75cf97e3-c000-4261-87b1-d5e85d028fa6.Date
+
+relationship 3d9940c5-fd6c-4e3b-43f0-c013b8c6c478
+	fromColumn: Sales_data.Date
+	toColumn: Custom_Calendar.Date
+

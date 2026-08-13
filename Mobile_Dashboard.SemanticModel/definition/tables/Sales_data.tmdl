@@ -1,0 +1,171 @@
+table Sales_data
+	lineageTag: 3ff1741f-68ea-4c6a-9db8-078483c7d58a
+
+	measure Total_Quantity =
+			
+			SUM(Sales_data[Units Sold])
+		formatString: 0
+		displayFolder: KPIs
+		lineageTag: e576703f-c189-47cb-afff-2135b7147026
+
+	measure Total_sales = SUMX(Sales_data,Sales_data[Units Sold]*Sales_data[Price Per Unit])
+		formatString: "₹"\ #,0;#,0\ -"₹";"₹"\ #,0
+		displayFolder: KPIs
+		lineageTag: 83b727e9-0107-4e49-bfbc-ecb873475a85
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	measure Transaction = COUNTROWS(Sales_data)
+		formatString: 0
+		displayFolder: KPIs
+		lineageTag: ca20de3e-8e85-4f8f-9ae8-3efc91544080
+
+	measure Average_Price = AVERAGE(Sales_data[Price Per Unit])
+		formatString: "₹"\ #,0;#,0\ -"₹";"₹"\ #,0
+		displayFolder: KPIs
+		lineageTag: 713670dd-0abb-4aa5-b080-429cfe67d9f3
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	measure MTD = TOTALMTD([Total_sales],Custom_Calendar[Date].[Date])
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		displayFolder: KPIs
+		lineageTag: 6cb413a9-fcc0-47c3-8f04-89a088a85966
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	measure Same_Period_Last_Year = CALCULATE([Total_sales],SAMEPERIODLASTYEAR(Custom_Calendar[Date].[Date]))
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		displayFolder: KPIs
+		lineageTag: 925be0e5-4a4d-4ed8-b453-d26537968921
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column 'Transaction ID'
+		dataType: int64
+		lineageTag: 34888bb2-ce9d-49e7-be6c-b4466aad0d20
+		summarizeBy: count
+		sourceColumn: Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Brand
+		dataType: string
+		lineageTag: eb150ec8-02d2-4bb2-b218-bac657dd2a87
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Units Sold'
+		dataType: int64
+		formatString: 0
+		lineageTag: ec6ea14b-b7b6-4e9f-8c1e-17858ea53deb
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Per Unit'
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: c8e9a7e6-f755-48fd-8794-df601022dcf1
+		summarizeBy: sum
+		sourceColumn: Price Per Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 18af23ed-bde2-420e-bc4a-d275633adbac
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Age'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e8e28fe-ce05-4cb5-afd9-002d220243b7
+		summarizeBy: sum
+		sourceColumn: Customer Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: f58000ba-8dc7-4c74-a19b-ad5a621d38e5
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: 4dd7ad30-3902-43ac-8f09-29e843b6f30d
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Ratings'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c6d7e99-83cf-4ca9-a7c6-22e7213f28a7
+		summarizeBy: sum
+		sourceColumn: Customer Ratings
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mobile Model'
+		dataType: string
+		lineageTag: d679b350-7692-407a-af5d-f8f501fb5f7c
+		summarizeBy: none
+		sourceColumn: Mobile Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b4b7fbc3-7a9b-4e62-bbb0-2dc064141ba5
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Rating_Status = IF(Sales_data[Customer Ratings] >=4, "Good", IF(Sales_data[Customer Ratings] >2, "Average", "Poor"))
+		lineageTag: 3c5491eb-0ae6-430d-aa31-465cb61906a0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales_data = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\BI Projects\Power BI Projects\Project 1\Day - 30 - All Practice files\Day - 30 - All Practice files\Day - 30 - Mobile Sales Data.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Promoted Headers", "Merged", each Text.Combine({Text.From([Day], "en-IN"), Text.From([Month], "en-IN"), Text.From([Year], "en-IN")}, "-"), type text),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Inserted Merged Column",{{"Merged", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Merged", "Date"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"Transaction ID", "Date", "Day", "Month", "Year", "Day Name", "Brand", "Units Sold", "Price Per Unit", "Customer Name", "Customer Age", "City", "Payment Method", "Customer Ratings", "Mobile Model"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Reordered Columns",{"Day", "Month", "Year", "Day Name"}),
+				    #"Inserted Day Name" = Table.AddColumn(#"Removed Columns", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Inserted Day Name",{"Day Name"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Columns1",{{"Transaction ID", Int64.Type}, {"Units Sold", Int64.Type}, {"Price Per Unit", Currency.Type}, {"Customer Age", Int64.Type}, {"Customer Ratings", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

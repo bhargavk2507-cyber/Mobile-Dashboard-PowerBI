@@ -1,0 +1,36 @@
+table Custom_Calendar
+	lineageTag: d25c492c-163c-42df-a2e5-98923835cd39
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: abde708a-77f2-41f6-a8a7-3ce899d6fea9
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: d5aebe70-6d9b-45fa-9c0f-7b6eee5c85ea
+			defaultHierarchy: LocalDateTable_75cf97e3-c000-4261-87b1-d5e85d028fa6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Custom_Calendar = m
+		mode: import
+		source =
+				let
+				    Source = "",
+				    Custom1 = List.Dates(#date (2021,1,1),1461,#duration(1,0,0,0)),
+				    #"Converted to Table" = Table.FromList(Custom1, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Extracted Date" = Table.TransformColumns(#"Converted to Table",{}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Extracted Date",{{"Column1", "Date"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
