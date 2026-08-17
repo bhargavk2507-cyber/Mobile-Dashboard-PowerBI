@@ -28,11 +28,11 @@ table Sales_data
 		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
 
 	measure MTD = TOTALMTD([Total_sales],Custom_Calendar[Date].[Date])
-		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		formatString: #,0
 		displayFolder: KPIs
 		lineageTag: 6cb413a9-fcc0-47c3-8f04-89a088a85966
 
-		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure Same_Period_Last_Year = CALCULATE([Total_sales],SAMEPERIODLASTYEAR(Custom_Calendar[Date].[Date]))
 		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
